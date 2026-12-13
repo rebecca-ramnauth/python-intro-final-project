@@ -2,6 +2,7 @@
 # Import libraries
 import os
 import requests
+from clean_data import clean_data, export_to_csv
 
 # Store the API URL
 API_URL = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population&limit=100"
@@ -160,16 +161,20 @@ def main():
 
     records = process_data(data)
 
+    # Clean the country records
+    cleaned_records = clean_data(records)
+
     while True:
         print("\n+----------------------------+")
         print("|       COUNTRY EXPLORER     |")
         print("+----------------------------+")
         print("| 1. Search for a country    |")
         print("| 2. Filter by region        |")
-        print("| 3. Quit                    |")
+        print("| 3. Export data to CSV      |")
+        print("| 4. Quit                    |")
         print("+----------------------------+")
 
-        choice = input("Please choose an option (1-3): ")
+        choice = input("Please choose an option (1-4): ")
 
         if choice == "1":
             search_term = input("Search for a country: ").strip()
@@ -199,11 +204,14 @@ def main():
                 print("No matching countries found. Please check the region name.")
 
         elif choice == "3":
+            export_to_csv(cleaned_records, "countries.csv")
+
+        elif choice == "4":
             print("Goodbye!")
             break
 
         else:
-            print("Invalid selection. Please choose 1, 2, or 3.")
+            print("Invalid selection. Please choose 1, 2, 3, or 4.")
 
 
 if __name__ == "__main__":
