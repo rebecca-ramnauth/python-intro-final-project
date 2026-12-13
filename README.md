@@ -1,7 +1,7 @@
 
-# Country Explorer
+## Country Explorer
 
-Country Explorer is a Python-based command-line application that allows users to look up country information using the REST Countries API. Users can search by country name or filter results by region.
+Country Explorer is a Python-based command-line application that allows users to look up country information using the REST Countries API. Users can search by country name, filter results by region and export cleaned country data to a CSV file.
 
 ## API
 
@@ -42,16 +42,22 @@ Run the program from your terminal:
 python main.py
 ```
 
-When launched, the application presents users with an interactive menu where they can choose from three options:
+When launched, the application presents users with an interactive menu where they can choose from four options:
 
-1. Search for a country by name.
+1. Search for a country.
 2. Filter countries by region.
-3. Quit the program.
+3. Export cleaned country data to a CSV.
+4. Quit the program.
 
 ## CLI Interactions
 
 - Search for a country: Enter a country name or part of a name to view its capital, region, and population.
 - Filter by region: Enter a region name to view information about all countries in that region.
-- Quit: Select option 3 to exit the application.
+- Export data to CSV: Export the cleaned country records to countries.csv.
+- Quit: Select option 4 to exit the application.
 
 If an invalid menu choice is entered, the program displays an error message and prompts the user to try again.
+
+## Data Cleaning Decisions
+
+The exported CSV includes country names, capitals, regions and population. Records without a valid country name are skipped to avoid including entries that cannot be properly identified. Missing capitals and regions are labeled "Unknown" rather than removing the entire record. Population values are converted to integers,  with missing or invalid values set to 0, so the exported data has a consistent structure. 
