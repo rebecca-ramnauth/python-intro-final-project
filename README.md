@@ -61,3 +61,8 @@ If an invalid menu choice is entered, the program displays an error message and 
 ## Data Cleaning Decisions
 
 The exported CSV includes country names, capitals, regions and population. Records without a valid country name are skipped to avoid including entries that cannot be properly identified. Missing capitals and regions are labeled "Unknown" rather than removing the entire record. Population values are converted to integers,  with missing or invalid values set to 0, so the exported data has a consistent structure. 
+
+## Project Demo
+
+This video demonstrates the Country Explorer application, including country searches, data cleaning, and CSV export functionality.
+[Watch the Country Explorer Demo](https://youtu.be/FFPUP4i29VU)
